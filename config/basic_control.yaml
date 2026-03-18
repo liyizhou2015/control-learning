@@ -1,0 +1,37 @@
+# Control Learning - Basic Control
+# 基础控制算法配置
+
+# PID 默认参数
+pid:
+  second_order_test:
+    Kp: 5.0
+    Ki: 2.0
+    Kd: 1.0
+    dt: 0.01
+  
+  pendulum_cart:
+    Kp: 10.0
+    Ki: 0.5
+    Kd: 2.0
+    dt: 0.01
+    output_limit: [-20, 20]
+
+# LQR 权重矩阵
+lqr:
+  pendulum:
+    # 状态: [x, x_dot, theta, theta_dot]
+    Q_diag: [10.0, 1.0, 50.0, 5.0]
+    R: [[0.1]]
+    dt: 0.01
+
+# 仿真参数
+simulation:
+  default_dt: 0.01
+  default_T: 5.0
+  
+# 倒立摆参数
+inverted_pendulum:
+  M: 1.0    # 小车质量 (kg)
+  m: 0.1    # 摆杆质量 (kg)
+  l: 0.5    # 摆杆长度 (m)
+  g: 9.81   # 重力加速度 (m/s^2)
